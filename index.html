@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Посилки">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<script>try{var t=JSON.parse(localStorage.getItem('pz_theme'));if(['m','graphite','emerald','violet','light'].indexOf(t)>=0)document.documentElement.dataset.theme=t;if(t==='light')document.querySelector('meta[name=theme-color]').content='#f2f3f5'}catch(e){}</script>
+<title>Посилки</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root,[data-theme="m"]{
+  --bg:#0d0d0d;--card:#141414;--card2:#1a1a1a;--line:#1e1e1e;--line2:#2a2a2a;--hdr:rgba(13,13,13,.94);--sheet:#111;--ovl:rgba(0,0,0,.6);
+  --tx:#e8e8e8;--tx2:#909090;--tx3:#606060;--red:#c00;--blue:#4d9fd6;--green:#27c47a;--yellow:#ef9f27;--violet:#c060c0;--bad:#e05a5a;
+  --m1:#0066b1;--m2:#1c2b5a;--m3:#e22400;color-scheme:dark;
+}
+[data-theme="graphite"]{
+  --bg:#0f1115;--card:#161a20;--card2:#1c2129;--line:#222832;--line2:#2e3542;--hdr:rgba(15,17,21,.94);--sheet:#12151a;
+  --tx:#e6e9ef;--tx2:#8d96a5;--tx3:#5d6573;--red:#2f7de1;--blue:#5aa9ff;--violet:#b07cf0;
+}
+[data-theme="emerald"]{
+  --bg:#0a110e;--card:#101914;--card2:#15201a;--line:#1a261f;--line2:#26342b;--hdr:rgba(10,17,14,.94);--sheet:#0d1511;
+  --tx:#e2ece6;--tx2:#88a092;--tx3:#566b5f;--red:#0f9f6e;--green:#3ddc84;
+}
+[data-theme="violet"]{
+  --bg:#0f0b15;--card:#17121f;--card2:#1d1727;--line:#241c30;--line2:#32283f;--hdr:rgba(15,11,21,.94);--sheet:#130e1a;
+  --tx:#ece6f5;--tx2:#9d90b2;--tx3:#665b78;--red:#8b5cf6;--violet:#d08bff;
+}
+[data-theme="light"]{
+  --bg:#f2f3f5;--card:#fff;--card2:#f5f6f8;--line:#e3e5e9;--line2:#d3d7dd;--hdr:rgba(242,243,245,.94);--sheet:#f8f9fa;--ovl:rgba(0,0,0,.35);
+  --tx:#15171a;--tx2:#5b6270;--tx3:#8a909b;--red:#c00;--blue:#1f6fb5;--green:#158a52;--yellow:#b86e00;--violet:#9333ea;--bad:#c62828;color-scheme:light;
+}
+[hidden]{display:none!important}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);transition:background .2s;color:var(--tx);font:15px/1.4 'Exo 2',system-ui,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 120px}
+header{position:sticky;top:0;z-index:5;background:var(--hdr);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hdr{max-width:720px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.brand{font-weight:800;letter-spacing:.06em;font-size:15px}
+.brand small{display:block;font-weight:500;color:var(--tx3);letter-spacing:.02em;font-size:12px}
+.stripes{display:flex;height:22px;gap:2px;transform:skewX(-18deg)}
+.stripes i{width:5px;display:block}.stripes i:nth-child(1){background:var(--m1)}.stripes i:nth-child(2){background:var(--m2)}.stripes i:nth-child(3){background:var(--m3)}
+.sp{flex:1}
+.ibtn{background:var(--card);border:1px solid var(--line2);border-radius:10px;height:38px;min-width:38px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;color:var(--tx2);font-size:13px}
+.ibtn:active{transform:scale(.97)}
+.ibtn svg{width:18px;height:18px}
+.spin svg{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+
+.scan{margin:16px 0;display:grid;grid-template-columns:1fr auto;gap:8px}
+.scan input{background:var(--card);border:1px solid var(--line2);border-radius:12px;height:52px;padding:0 14px;font-size:17px;letter-spacing:.04em;min-width:0}
+.scan input:focus{outline:none;border-color:var(--blue)}
+.big{background:var(--red);border:0;border-radius:12px;height:52px;padding:0 18px;font-weight:700;display:flex;align-items:center;gap:8px;cursor:pointer;color:#fff}
+.big svg{width:22px;height:22px}
+.big:disabled{opacity:.5}
+
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;background:var(--card);border:1px solid var(--line2);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--tx2);cursor:pointer;white-space:nowrap}
+.chip b{font-weight:600;color:var(--tx3);margin-left:4px}
+.chip.on{background:color-mix(in srgb,var(--red) 16%,var(--card));border-color:color-mix(in srgb,var(--red) 50%,transparent);color:var(--tx)}.chip.on b{color:var(--red)}
+.search{width:100%;margin:10px 0 4px;background:transparent;border:0;border-bottom:1px solid var(--line2);padding:8px 2px;color:var(--tx)}
+.search:focus{outline:none;border-color:var(--tx3)}
+
+.list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:4px 10px}
+.pc:active{background:var(--card2)}
+.pc .nm{font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc .sum{font-weight:700;color:var(--green);text-align:right;white-space:nowrap}
+.pc .meta{grid-column:1/-1;color:var(--tx3);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc .badges{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.ttn{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:600;letter-spacing:.03em}
+.bd{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:6px;white-space:nowrap;border:1px solid}
+.bd{background:color-mix(in srgb,currentColor 12%,transparent);border-color:color-mix(in srgb,currentColor 34%,transparent)}
+.st-new{color:var(--tx2)}
+.st-go{color:var(--blue)}
+.st-wh{color:var(--yellow)}
+.st-ok{color:var(--green)}
+.st-bad{color:var(--bad)}
+.rc-draft{color:var(--violet)}
+.rc-done{color:var(--green)}
+.rc-error{color:var(--bad)}
+.rc-fiscalizing{color:var(--yellow)}
+.rc-cancelled{color:var(--tx3)}
+.empty{color:var(--tx3);text-align:center;padding:40px 0}
+
+/* sheet */
+.ov{position:fixed;inset:0;background:var(--ovl);z-index:20;display:none}
+.ov.on{display:block}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;max-height:92vh;overflow:auto;background:var(--sheet);border-top:1px solid var(--line2);border-radius:18px 18px 0 0;transform:translateY(100%);transition:transform .22s ease;padding:0 0 calc(24px + env(safe-area-inset-bottom))}
+.sheet:not(.on){visibility:hidden;transition:transform .22s ease,visibility 0s .22s}
+.sheet.on{transform:none}
+.sheet .in{max-width:720px;margin:0 auto;padding:0 16px}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line2);margin:8px auto 4px}
+.sh-top{display:flex;align-items:center;gap:6px;padding:8px 0 12px;position:sticky;top:0;background:var(--sheet);z-index:1}
+.sh-top .ttn{font-size:16px;white-space:nowrap}
+.sh-top .ibtn{min-width:34px;height:34px;padding:0 6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.box h4{margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--tx3);font-weight:600;display:flex;align-items:center;gap:8px}
+.who{font-size:17px;font-weight:700}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px;margin-top:8px}
+.kv dt{color:var(--tx3)}.kv dd{margin:0;text-align:right}
+.money{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.money div{background:var(--card2);border-radius:10px;padding:8px 10px}
+.money small{display:block;color:var(--tx3);font-size:11.5px}
+.money b{font-size:15px;white-space:nowrap}
+a{color:var(--blue)}
+
+.items{display:flex;flex-direction:column;gap:6px}
+.it{display:grid;grid-template-columns:1fr 92px 54px 30px;gap:6px}
+.it input,.fld{background:var(--card2);border:1px solid var(--line2);border-radius:8px;height:40px;padding:0 10px;min-width:0;width:100%}
+.it input:focus,.fld:focus{outline:none;border-color:var(--violet)}
+.it .x{background:none;border:0;color:var(--tx3);cursor:pointer;font-size:20px}
+.addrow{background:none;border:1px dashed var(--line2);border-radius:8px;height:36px;color:var(--tx2);cursor:pointer;margin-top:6px;width:100%}
+.tot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-weight:700}
+.tot b{color:var(--green);font-size:20px}
+.warn{color:var(--yellow);font-size:13px;margin-top:6px}
+.err{color:var(--bad);font-size:13px;margin-top:6px;word-break:break-word}
+.acts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.btn{height:48px;border-radius:12px;border:1px solid var(--line2);background:var(--card2);font-weight:700;cursor:pointer;color:var(--tx)}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn.vio{background:color-mix(in srgb,var(--violet) 20%,var(--card2));border-color:color-mix(in srgb,var(--violet) 50%,transparent);color:var(--tx)}
+.btn.ghost{background:none;color:var(--tx2);font-weight:600;height:40px}
+.btn:disabled{opacity:.5}
+.done-box{display:flex;gap:10px;align-items:center}
+.done-box .ck{width:36px;height:36px;border-radius:50%;background:color-mix(in srgb,var(--green) 12%,transparent);border:1px solid color-mix(in srgb,var(--green) 34%,transparent);color:var(--green);display:grid;place-items:center;flex:none}
+.log{font-size:12.5px;color:var(--tx2);display:flex;flex-direction:column;gap:4px}
+.log span{color:var(--tx3);margin-right:6px;font-variant-numeric:tabular-nums}
+textarea.fld{height:64px;padding:8px 10px;resize:vertical}
+
+/* camera */
+.cam{position:fixed;inset:0;z-index:40;background:#000;display:none;flex-direction:column}
+.cam.on{display:flex}
+.cam video{flex:1;width:100%;object-fit:cover;min-height:0}
+.cam .frame{position:absolute;left:8%;right:8%;top:38%;height:22%;border:2px solid rgba(255,255,255,.85);border-radius:12px;box-shadow:0 0 0 999px rgba(0,0,0,.45);pointer-events:none}
+.cam .frame:after{content:"";position:absolute;left:6%;right:6%;top:50%;height:2px;background:var(--red);box-shadow:0 0 8px var(--red)}
+.cam .bar{position:absolute;left:0;right:0;bottom:0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+.cam .hint{position:absolute;top:calc(14px + env(safe-area-inset-top));left:0;right:0;text-align:center;color:#ddd;font-size:14px}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(140%);background:#222;border:1px solid #333;color:#fff;padding:10px 16px;border-radius:10px;z-index:60;transition:transform .2s,opacity .2s;max-width:92vw;font-size:14px;opacity:0;pointer-events:none}
+.toast.on{transform:translateX(-50%);opacity:1}
+.toast.bad{border-color:#5a1414;background:#3a1212}
+
+.login{max-width:340px;margin:18vh auto 0;padding:0 16px;display:flex;flex-direction:column;gap:10px}
+.login .fld{height:50px}
+.bnr{display:flex;align-items:center;gap:12px;min-width:0}
+.bnr img{display:block;height:40px;max-width:min(240px,55vw);object-fit:contain}
+.login .bnr img{height:56px;max-width:100%}
+.set-sec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.set-sec h4{margin:0 0 10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--tx3);font-weight:600}
+.set-sec label{display:block;font-size:13px;color:var(--tx2);margin:10px 0 4px}
+.set-sec label:first-of-type{margin-top:0}
+.set-sec .hint2{font-size:12px;color:var(--tx3);margin-top:4px;line-height:1.4}
+.set-sec select.fld{appearance:none;color:var(--tx);background:var(--card2)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.row2 .btn{height:42px;font-size:14px}
+.tres{font-size:13px;margin-top:8px;word-break:break-word}
+.tres.ok{color:var(--green)}.tres.bad{color:var(--bad)}
+.chk{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px;color:var(--tx)}
+.chk input{width:20px;height:20px;accent-color:var(--red)}
+.bprev{display:grid;grid-template-columns:1fr;gap:10px}
+.bprev .pv{background:var(--bg);border:1px dashed var(--line2);border-radius:10px;height:64px;display:flex;align-items:center;justify-content:flex-start;padding:0 12px;color:var(--tx3);font-size:13px;overflow:hidden}
+.bprev .pv img{height:40px;max-width:100%;object-fit:contain}
+.specs{font-size:12.5px;color:var(--tx2);line-height:1.55;background:var(--card2);border-radius:10px;padding:10px 12px}
+.specs b{color:var(--tx)}
+@media(min-width:560px){.bprev{grid-template-columns:1fr 1fr}}
+.themes{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.th{border:2px solid var(--line2);border-radius:12px;padding:6px;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--tx2);font-size:11.5px}
+.th.on{border-color:var(--red);color:var(--tx)}
+.th i{display:block;width:100%;height:34px;border-radius:8px;position:relative;overflow:hidden}
+.th i:after{content:"";position:absolute;right:6px;bottom:6px;width:12px;height:12px;border-radius:50%;background:var(--a)}
+.lg{width:30px;height:30px;color:var(--red);flex:none}
+</style>
+</head>
+<body>
+
+<div id="app" hidden>
+<header><div class="hdr">
+  <div class="bnr" data-sub="Посилки · Нова Пошта"><svg class="lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg><div class="brand">ПОСИЛКИ<small>Нова Пошта · Checkbox</small></div></div>
+  <div class="sp"></div>
+  <button class="ibtn" id="syncBtn" title="Оновити статуси"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg></button>
+<button class="ibtn" id="setBtn" title="Налаштування"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+</div></header>
+
+<div class="wrap">
+  <form class="scan" id="scanForm" autocomplete="off">
+    <input id="code" inputmode="numeric" placeholder="ТТН або скан сканером" enterkeyhint="go">
+    <button type="button" class="big" id="camBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M16 8v8"/></svg>Скан</button>
+  </form>
+
+  <div class="chips" id="chips"></div>
+  <input class="search" id="search" placeholder="Пошук: ПІБ, телефон, місто, ТТН">
+  <div class="list" id="list"></div>
+</div>
+</div>
+
+<div class="ov" id="ov"></div>
+<div class="sheet" id="sheet"><div class="grab"></div><div class="in" id="sheetIn"></div></div>
+
+<div class="cam" id="cam">
+  <video id="video" playsinline muted></video>
+  <div class="frame"></div>
+  <div class="hint">Тримай штрихкод горизонтально в рамці, 15–20 см від камери</div>
+  <div class="bar"><button class="btn" id="camClose" style="min-width:160px">Закрити</button></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="backend.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = v => (Number(v)||0).toLocaleString('uk-UA',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' ₴';
+const ttnFmt = t => String(t).replace(/(\d{2})(\d{4})(\d{4})(\d{4})/, '$1 $2 $3 $4');
+const dt = s => s ? new Date(s).toLocaleString('uk-UA',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}) : '';
+
+let state = {f:'all', s:'', counts:{}, parcels:[], cur:null, items:[]};
+
+function toast(msg, bad) {
+  const t = $('#toast'); t.textContent = msg; t.className = 'toast on' + (bad ? ' bad' : '');
+  clearTimeout(t._t); t._t = setTimeout(() => t.className = 'toast', 2600);
+}
+
+/* статуси НП */
+function stClass(c) {
+  c = +c;
+  if ([9,10,11,106].includes(c)) return 'st-ok';
+  if ([2,3,102,103,105,108,111].includes(c)) return 'st-bad';
+  if ([7,8].includes(c)) return 'st-wh';
+  if (c === 1 || !c) return 'st-new';
+  return 'st-go';
+}
+function stShort(p) {
+  const c = +p.status_code;
+  const m = {1:'Створена',4:'Відправлено',5:'Прямує',6:'У місті',7:'У відділенні',8:'У відділенні',9:'Отримано',10:'Отримано',11:'Отримано',41:'Прямує',101:'Доставка',102:'Відмова',103:'Відмова',104:'Змінено адресу',105:'Зберігання припинено',106:'Отримано',108:'Відмова',112:'Перенесено',2:'Видалено',3:'Не знайдено'};
+  return m[c] || (p.status_text || '—');
+}
+const rcName = {draft:'Чек відкладено', done:'Чек проведено', error:'Помилка чека', fiscalizing:'Проводиться', cancelled:'Чек скасовано'};
+
+/* список */
+const FILTERS = [['all','Усі'],['transit','В дорозі'],['draft','Відкладені'],['done','Проведені'],['error','Помилки'],['none','Без чека']];
+function renderChips() {
+  const c = state.counts;
+  const total = Object.values(c).reduce((a,b)=>a+ +b,0);
+  $('#chips').innerHTML = FILTERS.map(([k,l]) => {
+    const n = k==='all' ? total : (k==='transit' ? '' : (c[k]||0));
+    return `<button class="chip ${state.f===k?'on':''}" data-f="${k}">${l}${n!==''?`<b>${n}</b>`:''}</button>`;
+  }).join('');
+}
+async function load() {
+  try {
+    const j = await api('list', null, '&f=' + state.f + '&s=' + encodeURIComponent(state.s));
+    state.parcels = j.parcels; state.counts = j.counts || {};
+    renderChips(); renderList();
+  } catch (e) { if (e.message !== 'auth') toast(e.message, true); }
+}
+function renderList() {
+  if (!state.parcels.length) { $('#list').innerHTML = '<div class="empty">Посилок немає. Відскануй накладну.</div>'; return; }
+  $('#list').innerHTML = state.parcels.map(p => {
+    const sum = p.receipt_total || p.cod_amount;
+    return `<div class="pc" data-id="${p.id}">
+      <div class="nm">${esc(p.recipient_name || 'Отримувач —')}</div>
+      <div class="sum">${sum ? money(sum) : ''}</div>
+      <div class="meta"><span class="ttn">${ttnFmt(p.ttn)}</span> · ${esc(p.city || '')}</div>
+      <div class="badges">${p.receipt_state!=='none'?`<span class="bd rc-${p.receipt_state}">${rcName[p.receipt_state]}</span>`:''}<span class="bd ${stClass(p.status_code)}">${esc(stShort(p))}</span></div>
+    </div>`;
+  }).join('');
+}
+
+/* картка посилки */
+async function openParcel(id, fresh) {
+  try {
+    const j = fresh || await api('get', null, '&id=' + id);
+    state.cur = j.parcel; state.log = j.log || [];
+    const p = state.cur;
+    state.items = (p.receipt_items && p.receipt_items.length) ? p.receipt_items.map(i=>({...i}))
+      : [{name: p.description || 'Автозапчастини', price: p.cod_amount || p.announced_price || '', qty: 1}];
+    renderSheet();
+    $('#ov').classList.add('on'); $('#sheet').classList.add('on');
+  } catch (e) { if (e.message !== 'auth') toast(e.message, true); }
+}
+function closeSheet() { $('#ov').classList.remove('on'); $('#sheet').classList.remove('on'); state.cur = null; S = null; }
+
+function renderSheet() {
+  const p = state.cur;
+  const editable = ['none','draft','error','cancelled'].includes(p.receipt_state);
+  const total = state.items.reduce((s,i)=>s + (+i.price||0)*(+i.qty||0), 0);
+  const codMismatch = p.cod_amount > 0 && Math.abs(total - p.cod_amount) > 0.009;
+
+  let receipt = '';
+  if (p.receipt_state === 'done') {
+    receipt = `<div class="done-box"><div class="ck">✓</div><div><b>Чек проведено</b> · ${money(p.receipt_total)}<br><small style="color:var(--tx3)">ФН ${esc(p.fiscal_code||'—')} · ${dt(p.fiscalized_at)}</small></div></div>
+      ${p.receipt_url ? `<div style="margin-top:10px"><a href="${esc(p.receipt_url)}" target="_blank" rel="noopener">Відкрити чек</a> · <a href="#" id="shareRc">Поділитись</a></div>`:''}`;
+  } else if (p.receipt_state === 'fiscalizing') {
+    receipt = `<div class="warn">Чек відправлено в Checkbox, чекаємо фіскальний номер…</div>`;
+  } else {
+    receipt = `
+      ${p.receipt_state==='draft' ? `<div class="warn" style="color:var(--violet);margin:0 0 8px">Чек відкладено — проведеться автоматично, коли клієнт забере посилку</div>`:''}
+      ${p.receipt_state==='error' ? `<div class="err" style="margin:0 0 8px">${esc(p.receipt_error||'Помилка')}</div>`:''}
+      <div class="items" id="items">${state.items.map((it,i)=>`
+        <div class="it" data-i="${i}">
+          <input data-k="name" value="${esc(it.name)}" placeholder="Назва">
+          <input data-k="price" value="${esc(it.price)}" inputmode="decimal" placeholder="Ціна">
+          <input data-k="qty" value="${esc(it.qty)}" inputmode="decimal" placeholder="К-ть">
+          <button class="x" data-del="${i}" aria-label="Видалити">×</button>
+        </div>`).join('')}</div>
+      <button class="addrow" id="addRow">+ позиція</button>
+      <div class="tot"><span>Разом</span><b id="tot">${money(total)}</b></div>
+      ${codMismatch ? `<div class="warn">Сума чека не збігається з післяплатою ${money(p.cod_amount)}</div>`:''}
+      <input class="fld" id="rcPhone" style="margin-top:10px" inputmode="tel" placeholder="Телефон для чека" value="${esc(p.receipt_phone || p.recipient_phone || '')}">
+      <div class="acts">
+        <button class="btn vio" id="draftBtn">${p.receipt_state==='draft'?'Оновити відкладений чек':'Створити відкладений чек'}</button>
+        <button class="btn" id="nowBtn">Провести чек зараз</button>
+        ${['draft','error'].includes(p.receipt_state)?'<button class="btn ghost" id="cancelBtn">Скасувати чек</button>':''}
+      </div>`;
+  }
+
+  $('#sheetIn').innerHTML = `
+    <div class="sh-top"><span class="ttn">${ttnFmt(p.ttn)}</span><span class="bd ${stClass(p.status_code)}">${esc(stShort(p))}</span><div class="sp"></div>
+      <button class="ibtn" id="refBtn" title="Оновити з НП"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg></button>
+      <button class="ibtn" id="closeBtn">✕</button></div>
+    <div class="box">
+      <div class="who">${esc(p.recipient_name || 'ПІБ недоступне')}</div>
+      ${p.recipient_phone?`<a href="tel:+${esc(p.recipient_phone)}">+${esc(p.recipient_phone)}</a>`:''}
+      <dl class="kv">
+        <dt>Місто</dt><dd>${esc(p.city||'—')}</dd>
+        <dt>Відділення</dt><dd>${esc(p.warehouse||'—')}</dd>
+        <dt>Опис</dt><dd>${esc(p.description||'—')}</dd>
+        ${p.weight?`<dt>Вага</dt><dd>${p.weight} кг</dd>`:''}
+        <dt>Статус</dt><dd>${esc(p.status_text||'—')}</dd>
+      </dl>
+      <div class="money">
+        <div><small>Післяплата</small><b style="color:var(--green)">${money(p.cod_amount)}</b></div>
+        <div><small>Оголошена</small><b>${money(p.announced_price)}</b></div>
+        <div><small>Доставка</small><b>${money(p.delivery_cost)}</b></div>
+      </div>
+    </div>
+    <div class="box"><h4>Чек Checkbox ${p.receipt_state!=='none'?`<span class="bd rc-${p.receipt_state}">${rcName[p.receipt_state]}</span>`:''}</h4>${receipt}</div>
+    <div class="box"><h4>Нотатка</h4><textarea class="fld" id="note" placeholder="Що відправили, коментар…">${esc(p.note||'')}</textarea></div>
+    ${state.log.length?`<div class="box"><h4>Історія</h4><div class="log">${state.log.map(l=>`<div><span>${dt(l.ts)}</span>${esc(l.message)}</div>`).join('')}</div></div>`:''}
+    ${['done','fiscalizing'].includes(p.receipt_state)?'':'<button class="btn ghost" id="delBtn" style="width:100%">Видалити посилку зі списку</button>'}`;
+}
+
+function readItems() {
+  document.querySelectorAll('#items .it').forEach(row => {
+    const it = state.items[+row.dataset.i];
+    row.querySelectorAll('input').forEach(inp => it[inp.dataset.k] = inp.value.replace(',', '.'));
+  });
+}
+async function act(btn, fn) {
+  const was = btn.textContent; btn.disabled = true; btn.textContent = '…';
+  try { await fn(); } catch (e) { if (e.message !== 'auth') toast(e.message, true); btn.disabled = false; btn.textContent = was; }
+}
+async function afterAction(j, msg) {
+  toast(msg); await openParcel(j.parcel.id); load();
+}
+
+$('#sheetIn').addEventListener('input', e => {
+  if (e.target.closest('#items')) {
+    readItems();
+    const t = state.items.reduce((s,i)=>s + (+i.price||0)*(+i.qty||0), 0);
+    $('#tot').textContent = money(t);
+  }
+});
+$('#sheetIn').addEventListener('change', async e => {
+  if (e.target.id === 'note') { try { await api('note', {id:state.cur.id, note:e.target.value}); toast('Збережено'); } catch(err){ toast(err.message,true); } }
+});
+$('#sheetIn').addEventListener('click', async e => {
+  const t = e.target.closest('button, a'); if (!t) return;
+  const p = state.cur;
+  if (t.id === 'closeBtn') return closeSheet();
+  if (t.dataset.del !== undefined) { readItems(); state.items.splice(+t.dataset.del, 1); if (!state.items.length) state.items.push({name:'',price:'',qty:1}); return renderSheet(); }
+  if (t.id === 'addRow') { readItems(); state.items.push({name:'',price:'',qty:1}); renderSheet(); return document.querySelector(`#items .it:last-child input`).focus(); }
+  if (t.id === 'refBtn') return act(t, async () => afterAction(await api('refresh', {id:p.id}), 'Оновлено з НП'));
+  if (t.id === 'draftBtn') { readItems(); return act(t, async () => {
+      const j = await api('draft', {id:p.id, items:state.items, phone:$('#rcPhone').value});
+      afterAction(j, j.parcel.receipt_state === 'done' ? 'Посилку вже забрали — чек проведено' : 'Чек відкладено до отримання посилки');
+  }); }
+  if (t.id === 'nowBtn') {
+    if (!confirm('Провести фіскальний чек зараз, не чекаючи отримання?')) return;
+    readItems();
+    return act(t, async () => {
+      await api('draft', {id:p.id, items:state.items, phone:$('#rcPhone').value});
+      const j = await api('fiscalize', {id:p.id});
+      afterAction(j, j.parcel.receipt_state === 'error' ? 'Помилка чека' : 'Чек відправлено в Checkbox');
+    });
+  }
+  if (t.id === 'cancelBtn') { if (!confirm('Скасувати відкладений чек?')) return; return act(t, async () => afterAction(await api('cancel', {id:p.id}), 'Чек скасовано')); }
+  if (t.id === 'delBtn') { if (!confirm('Видалити посилку зі списку?')) return; return act(t, async () => { await api('delete', {id:p.id}); closeSheet(); load(); toast('Видалено'); }); }
+  if (t.id === 'shareRc') { e.preventDefault();
+    const txt = `Ваш чек: ${p.receipt_url}`;
+    if (navigator.share) navigator.share({text: txt}).catch(()=>{}); else { navigator.clipboard?.writeText(p.receipt_url); toast('Посилання скопійовано'); }
+  }
+});
+
+/* скан */
+let busy = false;
+async function handleCode(raw) {
+  if (busy) return; busy = true;
+  try {
+    const j = await api('scan', {code: raw});
+    navigator.vibrate?.(60);
+    $('#code').value = '';
+    await openParcel(j.parcel.id); load();
+  } catch (e) { if (e.message !== 'auth') toast(e.message, true); }
+  busy = false;
+}
+$('#scanForm').addEventListener('submit', e => { e.preventDefault(); const v = $('#code').value.trim(); if (v) handleCode(v); });
+
+let stream = null, loopOn = false, detector = null;
+const FORMATS = ['code_128','itf','ean_13','qr_code','data_matrix'];
+// Нативний BarcodeDetector є лише в Chrome на Android. На iPhone (Safari) — ZXing-C++ у WebAssembly
+async function getDetector() {
+  if (detector) return detector;
+  if ('BarcodeDetector' in window) {
+    try { if ((await BarcodeDetector.getSupportedFormats()).includes('code_128')) return detector = new BarcodeDetector({formats: FORMATS}); } catch {}
+  }
+  if (!window.BarcodeDetectionAPI) await new Promise((ok, no) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/barcode-detector@3.2.3/dist/iife/ponyfill.js';
+    s.onload = ok; s.onerror = () => no(new Error('не завантажився сканер')); document.head.appendChild(s);
+  });
+  return detector = new BarcodeDetectionAPI.BarcodeDetector({formats: FORMATS});
+}
+async function openCam() {
+  $('#cam').classList.add('on');
+  try {
+    const [det, st] = await Promise.all([getDetector(), navigator.mediaDevices.getUserMedia({audio:false,
+      video:{facingMode:{ideal:'environment'}, width:{ideal:1920}, height:{ideal:1080}}})]);
+    stream = st;
+    const track = stream.getVideoTracks()[0];
+    try { const c = track.getCapabilities?.() || {}; if (c.focusMode?.includes('continuous')) await track.applyConstraints({advanced:[{focusMode:'continuous'}]}); } catch {}
+    const v = $('#video'); v.srcObject = stream; v.setAttribute('playsinline',''); await v.play();
+    const cv = document.createElement('canvas'), ctx = cv.getContext('2d', {willReadFrequently:true});
+    loopOn = true; let n = 0;
+    const tick = async () => {
+      if (!loopOn) return;
+      try {
+        const w = v.videoWidth, h = v.videoHeight;
+        if (w) {
+          // кожен 3-й кадр — весь кадр, інші — смуга по центру в повній роздільності (там рамка)
+          const full = (n++ % 3) === 2, sh = full ? h : Math.round(h * .45), sy = full ? 0 : Math.round((h - sh) / 2);
+          cv.width = w; cv.height = sh; ctx.drawImage(v, 0, sy, w, sh, 0, 0, w, sh);
+          const r = await det.detect(cv);
+          const hit = r.map(b => b.rawValue).find(x => x.replace(/\D/g,'').length >= 11);
+          if (hit) { navigator.vibrate?.(60); closeCam(); return handleCode(hit); }
+        }
+      } catch {}
+      setTimeout(tick, 80);
+    };
+    tick();
+  } catch (e) { closeCam(); toast('Камера недоступна: ' + (e.message || e), true); }
+}
+function closeCam() {
+  loopOn = false;
+  stream?.getTracks().forEach(t => t.stop()); stream = null;
+  $('#cam').classList.remove('on');
+}
+$('#camBtn').onclick = openCam;
+$('#camClose').onclick = closeCam;
+
+/* інше */
+$('#chips').addEventListener('click', e => { const c = e.target.closest('.chip'); if (!c) return; state.f = c.dataset.f; load(); });
+let st; $('#search').addEventListener('input', e => { clearTimeout(st); st = setTimeout(() => { state.s = e.target.value.trim(); load(); }, 300); });
+$('#list').addEventListener('click', e => { const c = e.target.closest('.pc'); if (c) openParcel(+c.dataset.id); });
+$('#ov').onclick = closeSheet;
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeCam(); closeSheet(); } });
+$('#syncBtn').onclick = async () => {
+  const b = $('#syncBtn'); b.classList.add('spin');
+  try { const j = await api('sync', {}); toast(`Перевірено ${j.stats.checked}, змін ${j.stats.changed}`); load(); }
+  catch (e) { if (e.message !== 'auth') toast(e.message, true); }
+  b.classList.remove('spin');
+};
+
+
+/* банер */
+function applyBanner(has) {
+  document.querySelectorAll('.bnr').forEach(el => {
+    const b = LS.get('banner', null);
+    if (has && b) el.innerHTML = `<img src="${b}" alt="Логотип">`;
+  });
+}
+applyBanner(true);
+
+/* налаштування */
+let S = null;
+const THEMES = [['m','M','#0d0d0d','#c00'],['graphite','Графіт','#161a20','#2f7de1'],['emerald','Смарагд','#101914','#0f9f6e'],['violet','Ніч','#17121f','#8b5cf6'],['light','Світла','#f2f3f5','#c00']];
+async function openSettings() {
+  try {
+    const j = await api('settings'); S = j.settings; S._banner = j.banner;
+    state.cur = null; renderSettings();
+    $('#ov').classList.add('on'); $('#sheet').classList.add('on');
+  } catch (e) { if (e.message !== 'auth') toast(e.message, true); }
+}
+function secretField(k, label, hint) {
+  const v = S[k] || {};
+  return `<label>${label}</label><input class="fld" data-s="${k}" type="password" autocomplete="off" placeholder="${v.set ? 'збережено ' + esc(v.mask) + ' — введи, щоб змінити' : 'не вказано'}">${hint ? `<div class="hint2">${hint}</div>` : ''}`;
+}
+function renderSettings() {
+  const dev = S['checkbox.base_url'] === 'https://dev-api.checkbox.ua/api/v1';
+  $('#sheetIn').innerHTML = `
+    <div class="sh-top"><b style="font-size:17px">Налаштування</b><div class="sp"></div><button class="ibtn" id="closeBtn">✕</button></div>
+
+    <div class="set-sec"><h4>Тема</h4>
+      <div class="themes">${THEMES.map(([k,n,bg,a]) => `<button class="th ${document.documentElement.dataset.theme===k?'on':''}" data-th="${k}"><i style="background:${bg};--a:${a}"></i>${n}</button>`).join('')}</div>
+    </div>
+
+    <div class="set-sec"><h4>Банер</h4>
+      <div class="bprev">
+        <div>
+          <div class="pv" id="bPrev">${S._banner ? `<img src="${LS.get('banner', '')}">` : 'Зараз: стандартний логотип'}</div>
+          <input type="file" id="bFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
+          <div class="row2"><button class="btn" id="bUp">Завантажити банер</button><button class="btn ghost" id="bDel" ${S._banner ? '' : 'disabled'}>Стандартний</button></div>
+        </div>
+        <div class="specs"><b>Вимоги до банера</b><br>
+          Розмір: <b>600 × 100 px</b> (пропорція 6:1)<br>
+          Мінімум: 300 × 50 px<br>
+          Формат: PNG або SVG з прозорим фоном (також JPG, WebP)<br>
+          Вага: до 1 МБ<br>
+          На темних темах краще світлий логотип, на світлій — темний.<br>
+          Показується у шапці висотою 40 px.</div>
+      </div>
+      <div class="tres" id="bRes"></div>
+    </div>
+
+    <div class="set-sec"><h4>Нова Пошта</h4>
+      ${secretField('np.api_key', 'Ключ API', 'Кабінет НП → Налаштування → Безпека → Ключі API')}
+      <label>Телефон відправника</label><input class="fld" data-s="np.sender_phone" inputmode="tel" placeholder="380XXXXXXXXX" value="${esc(S['np.sender_phone']||'')}">
+      <div class="hint2">Як у кабінеті НП. Без нього НП не віддає ПІБ і телефон отримувача.</div>
+      <div class="row2"><button class="btn" id="tNp">Перевірити</button><span></span></div>
+      <div class="tres" id="rNp"></div>
+    </div>
+
+    <div class="set-sec"><h4>Checkbox</h4>
+      <label>Сервер</label>
+      <select class="fld" data-s="checkbox.base_url">
+        <option value="https://api.checkbox.ua/api/v1" ${dev?'':'selected'}>Робочий (api.checkbox.ua)</option>
+        <option value="https://dev-api.checkbox.ua/api/v1" ${dev?'selected':''}>Тестовий (dev-api)</option>
+      </select>
+      ${secretField('checkbox.license_key', 'Ключ ліцензії каси', 'Портал Checkbox → Каси → твоя каса')}
+      ${secretField('checkbox.pin_code', 'Пін-код касира', 'Портал Checkbox → Касири')}
+      <label class="chk"><input type="checkbox" data-s="checkbox.send_receipt_sms" ${S['checkbox.send_receipt_sms']?'checked':''}> Слати чек клієнту SMS/Viber (платно в Checkbox)</label>
+      <div class="row2"><button class="btn" id="tCb">Перевірити</button><span></span></div>
+      <div class="tres" id="rCb"></div>
+    </div>
+
+    <button class="btn pri" id="sSave" style="width:100%;margin-bottom:10px">Зберегти налаштування</button>
+
+    <div class="set-sec"><h4>Резервна копія</h4>
+      <div class="row2"><button class="btn" id="bk1">Скачати бекап</button><button class="btn" id="bk2">З ключами</button></div>
+      <div class="hint2">«З ключами» — разом з ключами API, темою і банером. Зберігай такий файл надійно.</div>
+      <input type="file" id="rsFile" accept="application/json,.json" hidden>
+      <div class="row2"><button class="btn" id="rs">Відновити з файлу</button><span></span></div>
+      <div class="hint2">Відновлення замінює всі посилки на цьому пристрої тими, що у файлі. Підходить і бекап із серверної версії.</div>
+      <div class="tres" id="rRs"></div>
+    </div>
+
+    <div class="set-sec"><h4>Проксі (якщо браузер блокує запити)</h4>
+      <input class="fld" data-s="proxy" inputmode="url" placeholder="https://posylky-proxy.твій-акаунт.workers.dev" value="${esc(S.proxy||'')}">
+      <div class="hint2">Залиш порожнім, якщо «Перевірити» працює. Якщо пише «Браузер заблокував запит (CORS)» — розгорни worker.js на Cloudflare Workers і встав сюди його адресу.</div>
+    </div>
+
+    <div class="set-sec"><h4>Про цю версію</h4>
+      <div class="hint2">Дані й ключі зберігаються лише на цьому пристрої. Статуси оновлюються, коли сайт відкритий (і кнопкою ⟳). Чеки проводить сам Checkbox, тому телефон для цього не потрібен. Роби бекап, перш ніж чистити браузер чи міняти телефон.</div>
+    </div>`;
+}
+function collectSettings() {
+  const v = {};
+  document.querySelectorAll('#sheetIn [data-s]').forEach(el => { v[el.dataset.s] = el.type === 'checkbox' ? el.checked : el.value; });
+  return v;
+}
+function res(id, ok, msg) { const e = $('#' + id); e.className = 'tres ' + (ok ? 'ok' : 'bad'); e.textContent = msg; }
+async function saveSettings(quiet) { const j = await api('settings_save', {values: collectSettings()}); S = {...j.settings, _banner: S._banner}; if (!quiet) toast('Збережено'); }
+
+function readAsDataURL(file) { return new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(file); }); }
+function imgSize(src) { return new Promise(ok => { const i = new Image(); i.onload = () => ok([i.naturalWidth, i.naturalHeight]); i.onerror = () => ok([0,0]); i.src = src; }); }
+
+$('#sheetIn').addEventListener('click', async e => {
+  const t = e.target.closest('button'); if (!t || !S || state.cur) return;
+  if (t.dataset.th) {
+    const prev = document.documentElement.dataset.theme;
+    document.documentElement.dataset.theme = t.dataset.th;
+    document.querySelector('meta[name=theme-color]').content = t.dataset.th === 'light' ? '#f2f3f5' : getComputedStyle(document.body).backgroundColor;
+    document.querySelectorAll('.th').forEach(b => b.classList.toggle('on', b === t));
+    try { await api('theme', {theme: t.dataset.th}); } catch (err) { document.documentElement.dataset.theme = prev; toast(err.message, true); }
+    return;
+  }
+  const busy = async (fn) => { t.disabled = true; try { await fn(); } catch (err) { if (err.message !== 'auth') toast(err.message, true); } t.disabled = false; };
+  if (t.id === 'sSave') return busy(async () => { await saveSettings(); renderSettings(); });
+  if (t.id === 'tNp') return busy(async () => { await saveSettings(true); try { res('rNp', true, (await api('test_np', {})).message); } catch (err) { res('rNp', false, err.message); } });
+  if (t.id === 'tCb') return busy(async () => { await saveSettings(true); try { res('rCb', true, (await api('test_cb', {})).message); } catch (err) { res('rCb', false, err.message); } });
+  if (t.id === 'bk1' || t.id === 'bk2') {
+    const blob = new Blob([JSON.stringify(BACKEND.backup(t.id === 'bk2'), null, 1)], {type: 'application/json'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = 'posylky-backup-' + new Date().toISOString().slice(0, 16).replace(/[T:]/g, '-') + '.json';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    return;
+  }
+  if (t.id === 'rs') return $('#rsFile').click();
+  if (t.id === 'bUp') return $('#bFile').click();
+  if (t.id === 'bDel') return busy(async () => { await api('banner_save', {image: null}); S._banner = false; location.reload(); });
+  if (t.id === 'pwBtn') return busy(async () => { try { await api('password', {old: $('#pwOld').value, new: $('#pwNew').value}); res('rPw', true, 'Пароль змінено'); $('#pwOld').value = $('#pwNew').value = ''; } catch (err) { res('rPw', false, err.message); } });
+  if (t.id === 'cronCopy') { navigator.clipboard?.writeText(S.cron_url); toast('Скопійовано'); }
+});
+$('#sheetIn').addEventListener('change', async e => {
+  if (e.target.id === 'bFile' && e.target.files[0]) {
+    const f = e.target.files[0];
+    if (f.size > 1024 * 1024) return res('bRes', false, 'Файл завеликий — до 1 МБ');
+    const url = await readAsDataURL(f);
+    const [w, h] = await imgSize(url);
+    let warn = '';
+    if (w && h) {
+      const r = w / h;
+      if (w < 300 || h < 50) warn = `Замалий (${w}×${h}) — буде розмитий. Рекомендовано 600×100.`;
+      else if (r < 3 || r > 10) warn = `Пропорція ${w}×${h} далека від 6:1 — по краях буде порожньо.`;
+    }
+    try {
+      await api('banner_save', {image: url});
+      $('#bPrev').innerHTML = `<img src="${url}">`; S._banner = true; $('#bDel').disabled = false;
+      applyBanner(true);
+      res('bRes', !warn, warn || `Банер завантажено${w ? ` (${w}×${h})` : ''}`);
+    } catch (err) { res('bRes', false, err.message); }
+    e.target.value = '';
+  }
+  if (e.target.id === 'rsFile' && e.target.files[0]) {
+    try {
+      const data = JSON.parse(await e.target.files[0].text());
+      if (!confirm(`Відновити ${data.parcels?.length ?? 0} посилок з бекапу? Поточні дані буде замінено.`)) return;
+      const j = await api('restore', {data});
+      res('rRs', true, `Відновлено посилок: ${j.restored.parcels}${j.restored.settings ? ', разом з налаштуваннями' : ''}`);
+      load();
+    } catch (err) { res('rRs', false, err.message === 'auth' ? 'Увійди знову' : 'Помилка: ' + err.message); }
+    e.target.value = '';
+  }
+});
+$('#setBtn').onclick = openSettings;
+
+/* старт */
+$('#app').hidden = false; load();
+(async () => {
+  const s = LS.get('settings', {});
+  if (!s['np.api_key']) { toast('Спершу заповни налаштування ⚙'); return openSettings(); }
+  try { await api('sync', {}); load(); } catch (e) { toast(e.message, true); }
+})();
+setInterval(async () => { if (document.visibilityState === 'visible') { try { await api('sync', {}); if (!state.cur && !S) load(); } catch {} } }, 5 * 60000);
+setInterval(() => { if (!state.cur && document.visibilityState === 'visible') load(); }, 60000);
+</script>
+</body>
+</html>
